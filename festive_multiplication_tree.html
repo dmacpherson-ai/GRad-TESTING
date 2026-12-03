@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trim the Tree - 4th Grade Multiplication</title>
+    <!-- Tailwind CSS for responsive layout & clean styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka for playful, kid-friendly rounded typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 70%, #090d16 100%);
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Falling Snowflakes Animation */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            font-family: Arial, sans-serif;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+            user-select: none;
+            z-index: 1;
+            pointer-events: none;
+            animation-name: snowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10vh) translateX(0px) rotate(0deg);
+                opacity: 0.9;
+            }
+            50% {
+                transform: translateY(50vh) translateX(20px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(105vh) translateX(-15px) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* Ornament Pop-in Animation */
+        @keyframes popIn {
+            0% {
+                transform: scale(0) rotate(-30deg);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.25) rotate(10deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .ornament-pop {
+            animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        /* Gentle Sway for hanging ornaments */
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        .ornament-sway {
+            animation: gentleSway 3s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: top center;
+        }
+
+        /* Twinkling Lights */
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+            50% { opacity: 0.4; filter: drop-shadow(0 0 2px currentColor); }
+        }
+
+        .light-twinkle {
+            animation: twinkle 1.6s ease-in-out infinite;
+        }
+
+        /* Tree Shake when wrong answer or Game Over */
+        @keyframes treeShake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            15% { transform: translateX(-12px) rotate(-2deg); }
+            30% { transform: translateX(12px) rotate(2deg); }
+            45% { transform: translateX(-10px) rotate(-1.5deg); }
+            60% { transform: translateX(10px) rotate(1.5deg); }
+            75% { transform: translateX(-6px) rotate(-1deg); }
+            90% { transform: translateX(6px) rotate(1deg); }
+        }
+
+        .shake-tree {
+            animation: treeShake 0.6s ease-in-out;
+            transform-origin: bottom center;
+        }
+
+        /* Falling Ornament Animation on 3rd Strike */
+        @keyframes ornamentFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            20% {
+                transform: translateY(-10px) rotate(15deg);
+            }
+            100% {
+                transform: translateY(420px) rotate(240deg);
+                opacity: 0;
+            }
+        }
+
+        .fall-off {
+            animation: ornamentFall 1.1s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards !important;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        /* Tactile 3D Button Styling */
+        .btn-3d {
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3) !important;
+        }
+
+        /* Glowing Star Effect */
+        @keyframes starPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 14px #fde047); }
+            50% { transform: scale(1.12); filter: drop-shadow(0 0 24px #fef08a); }
+        }
+        .star-glow {
+            animation: starPulse 2s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col justify-between relative">
+
+    <!-- Background Snow Container -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <!-- Top Header Bar -->
+    <header class="relative z-10 w-full max-w-6xl mx-auto px-4 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 bg-white/95 backdrop-blur px-4 py-2 rounded-2xl shadow-lg border-2 border-red-200">
+            <span class="text-2xl sm:text-3xl">🎄</span>
+            <div>
+                <h1 class="text-lg sm:text-2xl font-bold text-red-700 leading-tight">Trim the Tree!</h1>
+                <p class="text-xs text-emerald-700 font-semibold hidden sm:block">4th Grade Multiplication</p>
+            </div>
+        </div>
+
+        <!-- Difficulty Selector Pills -->
+        <div class="flex items-center bg-slate-900/70 backdrop-blur p-1.5 rounded-2xl border border-white/20 shadow-lg">
+            <button id="btn-mode-fluency" onclick="setDifficulty('fluency')" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-emerald-500 text-white shadow">
+                ⭐ Fact Fluency (1–12)
+            </button>
+            <button id="btn-mode-challenge" onclick="setDifficulty('challenge')" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-200 hover:text-white">
+                🚀 4th Grade Challenge
+            </button>
+        </div>
+
+        <!-- Score, Strikes & Audio Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Ornament Counter -->
+            <div class="bg-amber-100 border-2 border-amber-400 px-3 py-1.5 sm:px-4 sm:py-2 rounded-2xl shadow-md flex items-center gap-1.5">
+                <span class="text-xl">🎀</span>
+                <span class="font-bold text-amber-900 text-sm sm:text-lg" id="score-display">0</span>
+            </div>
+
+            <!-- 3 Strikes Indicator (Gingerbread Lives) -->
+            <div class="bg-white/95 border-2 border-red-300 px-3 py-1.5 sm:px-4 sm:py-2 rounded-2xl shadow-md flex items-center gap-1" title="3 Strikes and the decorations fall!">
+                <span id="life-1" class="text-xl sm:text-2xl transition-all duration-300">🍪</span>
+                <span id="life-2" class="text-xl sm:text-2xl transition-all duration-300">🍪</span>
+                <span id="life-3" class="text-xl sm:text-2xl transition-all duration-300">🍪</span>
+            </div>
+
+            <!-- Mute Toggle Button -->
+            <button id="mute-btn" onclick="toggleMute()" aria-label="Toggle Sound" class="bg-white/95 hover:bg-slate-100 border-2 border-slate-300 p-2 sm:p-2.5 rounded-2xl shadow-md text-xl transition">
+                🔊
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Game Arena -->
+    <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 py-2 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
+        
+        <!-- Left / Top Section: Interactive Christmas Tree -->
+        <section class="lg:col-span-6 flex flex-col items-center justify-center relative">
+            <!-- Celebratory Message Banner over tree -->
+            <div id="tree-toast" class="h-8 mb-1 flex items-center justify-center">
+                <span id="tree-toast-text" class="px-4 py-1 rounded-full text-sm sm:text-base font-bold bg-amber-300 text-amber-950 shadow-md opacity-0 transition-opacity duration-300">
+                    Awesome! Ornament added!
+                </span>
+            </div>
+
+            <!-- SVG Christmas Tree Canvas -->
+            <div id="tree-wrapper" class="w-full max-w-[360px] sm:max-w-[420px] aspect-[4/4.6] relative flex items-center justify-center">
+                <svg id="christmas-tree-svg" viewBox="0 0 400 460" class="w-full h-full drop-shadow-2xl overflow-visible">
+                    <defs>
+                        <!-- Rich Pine Gradients -->
+                        <linearGradient id="treeGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#22c55e" />
+                            <stop offset="100%" stop-color="#15803d" />
+                        </linearGradient>
+                        <linearGradient id="treeGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#16a34a" />
+                            <stop offset="100%" stop-color="#14532d" />
+                        </linearGradient>
+                        <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#78350f" />
+                            <stop offset="50%" stop-color="#92400e" />
+                            <stop offset="100%" stop-color="#451a03" />
+                        </linearGradient>
+                        <radialGradient id="snowGround" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="80%" stop-color="#e2e8f0" />
+                            <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Snowy Ground Mound -->
+                    <ellipse cx="200" cy="432" rx="175" ry="24" fill="url(#snowGround)" />
+
+                    <!-- Tree Trunk -->
+                    <rect x="172" y="365" width="56" height="62" rx="6" fill="url(#trunkGrad)" />
+
+                    <!-- Decorative Gift Boxes at the Base -->
+                    <g id="base-presents">
+                        <!-- Red Gift -->
+                        <rect x="95" y="392" width="44" height="36" rx="4" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+                        <rect x="113" y="392" width="8" height="36" fill="#fde047"/>
+                        <rect x="95" y="406" width="44" height="8" fill="#fde047"/>
+                        <!-- Blue Gift -->
+                        <rect x="255" y="396" width="48" height="32" rx="4" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+                        <rect x="275" y="396" width="8" height="32" fill="#f43f5e"/>
+                        <rect x="255" y="408" width="48" height="8" fill="#f43f5e"/>
+                    </g>
+
+                    <!-- Tree Foliage Layers (Bottom to Top) -->
+                    <!-- Bottom Tier -->
+                    <path d="M 55 375 Q 200 395 345 375 L 285 265 Q 200 280 115 265 Z" fill="url(#treeGrad2)" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Middle-Bottom Tier -->
+                    <path d="M 75 285 Q 200 305 325 285 L 265 185 Q 200 200 135 185 Z" fill="url(#treeGrad1)" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Middle-Top Tier -->
+                    <path d="M 100 200 Q 200 218 300 200 L 245 110 Q 200 122 155 110 Z" fill="url(#treeGrad2)" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Top Tier -->
+                    <path d="M 128 122 Q 200 135 272 122 L 200 32 Z" fill="url(#treeGrad1)" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
+
+                    <!-- Subtle Garland Curves (Revealed as player progresses) -->
+                    <g id="garland-layer" opacity="0.85"></g>
+
+                    <!-- Dynamic Decorations Layer (Ornaments, Candy Canes, Lights, Star) -->
+                    <g id="decorations-layer"></g>
+
+                    <!-- Confetti / Sparkle Burst Layer -->
+                    <g id="confetti-layer"></g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Right / Bottom Section: Multiplication Problem & Kid-Friendly Keypad -->
+        <section class="lg:col-span-6 flex flex-col items-center justify-center w-full">
+            <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-red-500 p-4 sm:p-6 relative">
+                
+                <!-- Decorative Holly Corner Badge -->
+                <div class="absolute -top-5 -left-4 text-4xl select-none drop-shadow">🎄</div>
+                <div class="absolute -top-5 -right-4 text-4xl select-none drop-shadow">🔔</div>
+
+                <!-- Feedback Banner inside Card -->
+                <div id="feedback-banner" class="min-h-[44px] mb-3 rounded-2xl flex items-center justify-center px-3 py-1.5 text-center font-bold text-sm sm:text-base transition-all bg-sky-100 text-sky-900 border border-sky-200">
+                    Solve the problem to hang an ornament!
+                </div>
+
+                <!-- Multiplication Equation Display -->
+                <div class="bg-slate-900 rounded-2xl p-4 sm:p-5 mb-4 text-center shadow-inner border-2 border-slate-700">
+                    <div class="text-xs uppercase tracking-wider text-emerald-400 font-bold mb-1" id="problem-type-label">
+                        Fact Fluency (1–12)
+                    </div>
+                    <div class="flex items-center justify-center gap-3 sm:gap-4 text-4xl sm:text-5xl font-bold text-white tracking-wide">
+                        <span id="factor-a">7</span>
+                        <span class="text-red-400">×</span>
+                        <span id="factor-b">8</span>
+                        <span class="text-amber-400">=</span>
+                        <div id="answer-box" class="min-w-[96px] sm:min-w-[120px] h-14 sm:h-16 bg-slate-800 border-2 border-amber-400 rounded-xl flex items-center justify-center text-amber-300 px-3 shadow-inner">
+                            <span id="user-input">?</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kid-Friendly On-Screen Number Pad -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                    <button onclick="appendDigit('1')" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl shadow-[0_4px_0_#cbd5e1] border border-slate-300">1</button>
+                    <button onclick="appendDigit('2')" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl shadow-[0_4px_0_#cbd5e1] border border-slate-300">2</button>
+                    <button onclick="appendDigit('3')" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl shadow-[0_4px_0_#cbd5e1] border border-slate-300">3</button>
+                    
+                    <button onclick="appendDigit('4')" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl shadow-[0_4px_0_#cbd5e1] border border-slate-300">4</button>
+                    <button onclick="appendDigit('5')" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl shadow-[0_4px_0_#cbd5e1] border border-slate-300">5</button>
+                    <button onclick="appendDigit('6')" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl shadow-[0_4px_0_#cbd5e1] border border-slate-300">6</button>
+                    
+                    <button onclick="appendDigit('7')" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl shadow-[0_4px_0_#cbd5e1] border border-slate-300">7</button>
+                    <button onclick="appendDigit('8')" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl shadow-[0_4px_0_#cbd5e1] border border-slate-300">8</button>
+                    <button onclick="appendDigit('9')" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl shadow-[0_4px_0_#cbd5e1] border border-slate-300">9</button>
+                    
+                    <!-- Clear / Backspace -->
+                    <button onclick="backspaceDigit()" aria-label="Backspace" class="btn-3d bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xl sm:text-2xl py-3 sm:py-3.5 rounded-2xl shadow-[0_4px_0_#fda4af] border border-rose-300">⌫</button>
+                    
+                    <button onclick="appendDigit('0')" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl shadow-[0_4px_0_#cbd5e1] border border-slate-300">0</button>
+                    
+                    <!-- Submit Button -->
+                    <button id="submit-btn" onclick="checkAnswer()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xl sm:text-2xl py-3 sm:py-3.5 rounded-2xl shadow-[0_4px_0_#047857] border border-emerald-600">
+                        CHECK ✓
+                    </button>
+                </div>
+
+                <p class="text-center text-xs text-slate-400 mt-3 font-medium">
+                    Tip: You can also type numbers on your keyboard and press Enter!
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Game Over Modal (Triggered after 3 wrong answers) -->
+    <div id="game-over-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center border-4 border-red-500 shadow-2xl transform transition-all">
+            <div class="text-6xl mb-2">💥🎄</div>
+            <h2 class="text-3xl font-bold text-red-600 mb-2">Oh no! Timber!</h2>
+            <p class="text-slate-600 text-base sm:text-lg mb-4">
+                After 3 strikes, the tree shook so hard all the decorations tumbled off!
+            </p>
+            
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-6">
+                <div class="text-sm font-bold text-amber-800 uppercase tracking-wide">Ornaments Hung</div>
+                <div id="final-score" class="text-5xl font-bold text-amber-600 my-1">0</div>
+                <div id="best-score-label" class="text-xs font-semibold text-amber-700">Best Tree: 0</div>
+            </div>
+
+            <button onclick="resetGame()" class="btn-3d w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xl py-4 rounded-2xl shadow-[0_5px_0_#047857] border border-emerald-600">
+                🎄 Decorate Again!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. AUDIO ENGINE (Web Audio API - Zero external files required)
+           ========================================================================== */
+        let audioCtx = null;
+        let isMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            document.getElementById('mute-btn').textContent = isMuted ? '🔇' : '🔊';
+        }
+
+        // Cheerful holiday chime when an answer is correct
+        function playCorrectSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            // Play a bright major arpeggio (C5 - E5 - G5 - C6)
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                
+                gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.08 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + idx * 0.08);
+                osc.stop(now + idx * 0.08 + 0.36);
+            });
+        }
+
+        // Gentle bonk sound when wrong (1st or 2nd strike)
+        function playWrongSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(190, now);
+            osc.frequency.linearRampToValueAtTime(130, now + 0.3);
+
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.33);
+        }
+
+        // Tumbling cascade sound when all ornaments fall off on 3rd strike
+        function playFallSound() {
+            if (isMuted) return;
+            initAudio();
+            const now = audioCtx.currentTime;
+            const freqs = [440, 392, 349.23, 311.13, 261.63, 196, 146.83];
+            freqs.forEach((f, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f, now + i * 0.09);
+                gain.gain.setValueAtTime(0.2, now + i * 0.09);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.25);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.09);
+                osc.stop(now + i * 0.09 + 0.26);
+            });
+        }
+
+        /* ==========================================================================
+           2. GAME STATE & CONFIGURATION
+           ========================================================================== */
+        let difficulty = 'fluency'; // 'fluency' (1-12) or 'challenge' (4th grade multi-digit)
+        let currentFactorA = 6;
+        let currentFactorB = 7;
+        let currentInput = '';
+        let score = 0;
+        let bestScore = 0;
+        let strikes = 0;
+        let isInputLocked = false;
+
+        // Pre-mapped coordinates inside the SVG Christmas tree silhouette so decorations always land nicely on branches!
+        const TREE_SPOTS = [
+            { x: 145, y: 345, type: 'ornament', color: '#ef4444' },
+            { x: 255, y: 345, type: 'ornament', color: '#3b82f6' },
+            { x: 200, y: 330, type: 'candy', color: '#ef4444' },
+            { x: 110, y: 355, type: 'light', color: '#fde047' },
+            { x: 290, y: 355, type: 'light', color: '#f43f5e' },
+            { x: 165, y: 260, type: 'gingerbread', color: '#d97706' },
+            { x: 240, y: 258, type: 'ornament', color: '#a855f7' },
+            { x: 120, y: 268, type: 'ornament', color: '#f59e0b' },
+            { x: 280, y: 268, type: 'candy', color: '#10b981' },
+            { x: 200, y: 245, type: 'light', color: '#38bdf8' },
+            { x: 155, y: 180, type: 'ornament', color: '#ec4899' },
+            { x: 245, y: 180, type: 'gingerbread', color: '#d97706' },
+            { x: 200, y: 165, type: 'ornament', color: '#eab308' },
+            { x: 130, y: 190, type: 'light', color: '#fde047' },
+            { x: 270, y: 190, type: 'light', color: '#fb7185' },
+            { x: 175, y: 105, type: 'candy', color: '#ef4444' },
+            { x: 225, y: 105, type: 'ornament', color: '#06b6d4' },
+            { x: 200, y: 85,  type: 'light', color: '#fde047' },
+            { x: 200, y: 30,  type: 'star', color: '#fde047' } // 19th decoration places the grand Tree Topper Star!
+        ];
+
+        const ORNAMENT_COLORS = ['#ef4444', '#3b82f6', '#eab308', '#ec4899', '#a855f7', '#06b6d4', '#f97316'];
+        const DECORATION_TYPES = ['ornament', 'candy', 'gingerbread', 'light'];
+
+        /* ==========================================================================
+           3. INITIALIZATION & SNOWFALL
+           ========================================================================== */
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            const flakes = ['❄', '❅', '❆', '•'];
+            for (let i = 0; i < 32; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 14 + 10) + 'px';
+                flake.style.animationDuration = (Math.random() * 7 + 6) + 's';
+                flake.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(flake);
+            }
+        }
+
+        function setDifficulty(mode) {
+            difficulty = mode;
+            const btnFluency = document.getElementById('btn-mode-fluency');
+            const btnChallenge = document.getElementById('btn-mode-challenge');
+            const label = document.getElementById('problem-type-label');
+
+            if (mode === 'fluency') {
+                btnFluency.className = 'px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-emerald-500 text-white shadow';
+                btnChallenge.className = 'px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-200 hover:text-white';
+                label.textContent = 'Fact Fluency (1–12)';
+            } else {
+                btnChallenge.className = 'px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amber-500 text-slate-950 shadow';
+                btnFluency.className = 'px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-200 hover:text-white';
+                label.textContent = '4th Grade Multi-Digit Challenge';
+            }
+            generateProblem();
+        }
+
+        /* ==========================================================================
+           4. PROBLEM GENERATION (4th Grade Common Core Aligned)
+           ========================================================================== */
+        function generateProblem() {
+            currentInput = '';
+            updateInputDisplay();
+
+            if (difficulty === 'fluency') {
+                // Standard 1-12 times tables (weighted slightly away from 1s for good practice)
+                currentFactorA = Math.floor(Math.random() * 11) + 2; // 2 to 12
+                currentFactorB = Math.floor(Math.random() * 12) + 1; // 1 to 12
+            } else {
+                // 4th Grade Challenge: 2-digit x 1-digit (70%) OR 2-digit x 2-digit (30%)
+                const roll = Math.random();
+                if (roll < 0.7) {
+                    currentFactorA = Math.floor(Math.random() * 88) + 12; // 12 to 99
+                    currentFactorB = Math.floor(Math.random() * 8) + 2;   // 2 to 9
+                } else {
+                    // Friendly 2-digit x 2-digit (e.g. teens or multiples of 10)
+                    currentFactorA = Math.floor(Math.random() * 25) + 11; // 11 to 35
+                    currentFactorB = Math.floor(Math.random() * 15) + 11; // 11 to 25
+                }
+            }
+
+            document.getElementById('factor-a').textContent = currentFactorA;
+            document.getElementById('factor-b').textContent = currentFactorB;
+        }
+
+        /* ==========================================================================
+           5. INPUT & ANSWER VERIFICATION
+           ========================================================================== */
+        function appendDigit(digit) {
+            if (isInputLocked) return;
+            if (currentInput.length >= 5) return; // Max 5 digits
+            if (currentInput === '0') currentInput = digit;
+            else currentInput += digit;
+            updateInputDisplay();
+        }
+
+        function backspaceDigit() {
+            if (isInputLocked) return;
+            currentInput = currentInput.slice(0, -1);
+            updateInputDisplay();
+        }
+
+        function updateInputDisplay() {
+            const display = document.getElementById('user-input');
+            display.textContent = currentInput === '' ? '?' : currentInput;
+        }
+
+        // Keyboard support for Chromebooks / Desktops
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('game-over-modal').classList.contains('flex')) {
+                if (e.key === 'Enter') resetGame();
+                return;
+            }
+            if (e.key >= '0' && e.key <= '9') {
+                appendDigit(e.key);
+            } else if (e.key === 'Backspace' || e.key === 'Delete') {
+                backspaceDigit();
+            } else if (e.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+
+        function checkAnswer() {
+            if (isInputLocked || currentInput === '') return;
+
+            const playerAnswer = parseInt(currentInput, 10);
+            const correctAnswer = currentFactorA * currentFactorB;
+            const banner = document.getElementById('feedback-banner');
+
+            if (playerAnswer === correctAnswer) {
+                // CORRECT!
+                playCorrectSound();
+                score++;
+                if (score > bestScore) bestScore = score;
+                document.getElementById('score-display').textContent = score;
+
+                // Encouraging random praise
+                const praises = [
+                    "🎄 Awesome! A new decoration was hung!",
+                    "⭐ Spot on! Your tree looks magical!",
+                    "🎅 Ho Ho Ho! Great multiplication!",
+                    "✨ Brilliant math! Keep decorating!"
+                ];
+                banner.textContent = praises[Math.floor(Math.random() * praises.length)];
+                banner.className = 'min-h-[44px] mb-3 rounded-2xl flex items-center justify-center px-3 py-1.5 text-center font-bold text-sm sm:text-base transition-all bg-emerald-100 text-emerald-900 border-2 border-emerald-400';
+
+                addDecorationToTree(score - 1);
+                triggerConfettiBurst();
+
+                isInputLocked = true;
+                setTimeout(() => {
+                    isInputLocked = false;
+                    generateProblem();
+                }, 750);
+
+            } else {
+                // WRONG ANSWER -> STRIKE!
+                strikes++;
+                updateStrikesUI();
+
+                // Shake the tree!
+                const treeWrapper = document.getElementById('tree-wrapper');
+                treeWrapper.classList.remove('shake-tree');
+                void treeWrapper.offsetWidth; // trigger reflow
+                treeWrapper.classList.add('shake-tree');
+
+                if (strikes < 3) {
+                    playWrongSound();
+                    const remaining = 3 - strikes;
+                    banner.textContent = `Oops! ${currentFactorA} × ${currentFactorB} = ${correctAnswer}. (${remaining} ${remaining === 1 ? 'try' : 'tries'} left!)`;
+                    banner.className = 'min-h-[44px] mb-3 rounded-2xl flex items-center justify-center px-3 py-1.5 text-center font-bold text-sm sm:text-base transition-all bg-rose-100 text-rose-900 border-2 border-rose-400';
+
+                    isInputLocked = true;
+                    setTimeout(() => {
+                        isInputLocked = false;
+                        generateProblem();
+                    }, 1600);
+                } else {
+                    // 3RD STRIKE -> ALL DECORATIONS FALL OFF & GAME OVER!
+                    playFallSound();
+                    banner.textContent = `Oh no! ${currentFactorA} × ${currentFactorB} = ${correctAnswer}. Strike 3!`;
+                    banner.className = 'min-h-[44px] mb-3 rounded-2xl flex items-center justify-center px-3 py-1.5 text-center font-bold text-sm sm:text-base transition-all bg-red-600 text-white border-2 border-red-800';
+                    
+                    isInputLocked = true;
+                    dropAllDecorations();
+
+                    setTimeout(() => {
+                        showGameOverModal();
+                    }, 1350);
+                }
+            }
+        }
+
+        function updateStrikesUI() {
+            for (let i = 1; i <= 3; i++) {
+                const lifeEl = document.getElementById(`life-${i}`);
+                if (i <= strikes) {
+                    lifeEl.textContent = '❌';
+                    lifeEl.classList.add('scale-90', 'opacity-70');
+                } else {
+                    lifeEl.textContent = '🍪';
+                    lifeEl.classList.remove('scale-90', 'opacity-70');
+                }
+            }
+        }
+
+        /* ==========================================================================
+           6. SVG CHRISTMAS TREE DECORATIONS & ANIMATIONS
+           ========================================================================== */
+        function addDecorationToTree(index) {
+            const layer = document.getElementById('decorations-layer');
+            const svgNS = "http://www.w3.org/2000/svg";
+
+            // Add golden garland once player reaches 5 and 10 ornaments
+            if (score === 5) addGarlandStrand("M 105 275 Q 200 315 295 275");
+            if (score === 10) addGarlandStrand("M 125 195 Q 200 230 275 195");
+
+            // Determine position & style
+            let spot;
+            if (index < TREE_SPOTS.length) {
+                spot = TREE_SPOTS[index];
+            } else {
+                // Beyond 19 ornaments, place extra ornaments randomly inside the triangle of the tree!
+                const randY = Math.floor(Math.random() * 280) + 75; // 75 to 355
+                const halfWidth = ((randY - 40) / 335) * 125;
+                const randX = Math.floor(200 + (Math.random() * 2 - 1) * halfWidth);
+                spot = {
+                    x: randX,
+                    y: randY,
+                    type: DECORATION_TYPES[Math.floor(Math.random() * DECORATION_TYPES.length)],
+                    color: ORNAMENT_COLORS[Math.floor(Math.random() * ORNAMENT_COLORS.length)]
+                };
+            }
+
+            const g = document.createElementNS(svgNS, 'g');
+            g.setAttribute('class', 'decoration-item ornament-pop');
+
+            if (spot.type === 'star') {
+                // Grand Glowing Star at the top of the tree
+                const star = document.createElementNS(svgNS, 'polygon');
+                star.setAttribute('points', createStarPoints(spot.x, spot.y, 5, 28, 12));
+                star.setAttribute('fill', '#fde047');
+                star.setAttribute('stroke', '#ca8a04');
+                star.setAttribute('stroke-width', '2.5');
+                star.setAttribute('class', 'star-glow');
+                g.appendChild(star);
+                showTreeToast("🌟 You earned the Tree Topper Star!");
+            } else if (spot.type === 'ornament') {
+                // Shiny Bauble Ornament
+                const cap = document.createElementNS(svgNS, 'rect');
+                cap.setAttribute('x', spot.x - 4);
+                cap.setAttribute('y', spot.y - 17);
+                cap.setAttribute('width', 8);
+                cap.setAttribute('height', 5);
+                cap.setAttribute('rx', 1);
+                cap.setAttribute('fill', '#fbbf24');
+
+                const ball = document.createElementNS(svgNS, 'circle');
+                ball.setAttribute('cx', spot.x);
+                ball.setAttribute('cy', spot.y);
+                ball.setAttribute('r', 13);
+                ball.setAttribute('fill', spot.color);
+                ball.setAttribute('stroke', '#ffffff');
+                ball.setAttribute('stroke-width', '1.5');
+
+                const shine = document.createElementNS(svgNS, 'circle');
+                shine.setAttribute('cx', spot.x - 4);
+                shine.setAttribute('cy', spot.y - 4);
+                shine.setAttribute('r', 3.5);
+                shine.setAttribute('fill', 'rgba(255,255,255,0.65)');
+
+                g.appendChild(cap);
+                g.appendChild(ball);
+                g.appendChild(shine);
+            } else if (spot.type === 'candy') {
+                // Festive Candy Cane Emoji/SVG
+                const text = document.createElementNS(svgNS, 'text');
+                text.setAttribute('x', spot.x);
+                text.setAttribute('y', spot.y + 8);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('font-size', '26');
+                text.textContent = '🍬';
+                g.appendChild(text);
+            } else if (spot.type === 'gingerbread') {
+                // Cute Gingerbread Cookie
+                const text = document.createElementNS(svgNS, 'text');
+                text.setAttribute('x', spot.x);
+                text.setAttribute('y', spot.y + 9);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('font-size', '26');
+                text.textContent = '🧸';
+                g.appendChild(text);
+            } else if (spot.type === 'light') {
+                // Glowing Fairy Light Bulb
+                const bulb = document.createElementNS(svgNS, 'circle');
+                bulb.setAttribute('cx', spot.x);
+                bulb.setAttribute('cy', spot.y);
+                bulb.setAttribute('r', 8);
+                bulb.setAttribute('fill', spot.color);
+                bulb.setAttribute('style', `color: ${spot.color}`);
+                bulb.setAttribute('class', 'light-twinkle');
+                g.appendChild(bulb);
+            }
+
+            layer.appendChild(g);
+        }
+
+        function addGarlandStrand(pathData) {
+            const garlandLayer = document.getElementById('garland-layer');
+            const svgNS = "http://www.w3.org/2000/svg";
+            const path = document.createElementNS(svgNS, 'path');
+            path.setAttribute('d', pathData);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', '#fbbf24');
+            path.setAttribute('stroke-width', '5');
+            path.setAttribute('stroke-dasharray', '8 6');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('class', 'decoration-item ornament-pop');
+            garlandLayer.appendChild(path);
+        }
+
+        function createStarPoints(cx, cy, spikes, outerRadius, innerRadius) {
+            let rot = Math.PI / 2 * 3;
+            let x = cx;
+            let y = cy;
+            const step = Math.PI / spikes;
+            let points = "";
+
+            for (let i = 0; i < spikes; i++) {
+                x = cx + Math.cos(rot) * outerRadius;
+                y = cy + Math.sin(rot) * outerRadius;
+                points += `${x},${y} `;
+                rot += step;
+
+                x = cx + Math.cos(rot) * innerRadius;
+                y = cy + Math.sin(rot) * innerRadius;
+                points += `${x},${y} `;
+                rot += step;
+            }
+            return points.trim();
+        }
+
+        function triggerConfettiBurst() {
+            const confettiLayer = document.getElementById('confetti-layer');
+            const svgNS = "http://www.w3.org/2000/svg";
+            const colors = ['#fde047', '#ef4444', '#38bdf8', '#4ade80', '#f472b6'];
+
+            for (let i = 0; i < 14; i++) {
+                const spark = document.createElementNS(svgNS, 'circle');
+                const cx = 200 + (Math.random() * 140 - 70);
+                const cy = 200 + (Math.random() * 140 - 70);
+                spark.setAttribute('cx', cx);
+                spark.setAttribute('cy', cy);
+                spark.setAttribute('r', Math.random() * 4 + 3);
+                spark.setAttribute('fill', colors[i % colors.length]);
+                spark.setAttribute('class', 'ornament-pop');
+                confettiLayer.appendChild(spark);
+
+                setTimeout(() => {
+                    if (spark.parentNode) spark.parentNode.removeChild(spark);
+                }, 650);
+            }
+        }
+
+        function showTreeToast(msg) {
+            const el = document.getElementById('tree-toast-text');
+            el.textContent = msg;
+            el.classList.remove('opacity-0');
+            setTimeout(() => el.classList.add('opacity-0'), 2200);
+        }
+
+        // Playfully drop every decoration off the tree on the 3rd wrong answer!
+        function dropAllDecorations() {
+            const items = document.querySelectorAll('.decoration-item');
+            items.forEach((item, idx) => {
+                // Stagger the fall slightly so it looks like a cascade
+                setTimeout(() => {
+                    item.classList.remove('ornament-pop');
+                    item.classList.add('fall-off');
+                }, idx * 35);
+            });
+        }
+
+        /* ==========================================================================
+           7. GAME OVER & RESET FLOW
+           ========================================================================== */
+        function showGameOverModal() {
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('best-score-label').textContent = `Best Tree: ${bestScore} ornament${bestScore === 1 ? '' : 's'}`;
+            const modal = document.getElementById('game-over-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function resetGame() {
+            const modal = document.getElementById('game-over-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+
+            // Reset scores & strikes
+            score = 0;
+            strikes = 0;
+            isInputLocked = false;
+            document.getElementById('score-display').textContent = '0';
+            updateStrikesUI();
+
+            // Clear all decorations & garlands from tree
+            document.getElementById('decorations-layer').innerHTML = '';
+            document.getElementById('garland-layer').innerHTML = '';
+
+            // Reset banner
+            const banner = document.getElementById('feedback-banner');
+            banner.textContent = 'Fresh tree! Solve the problem to hang an ornament!';
+            banner.className = 'min-h-[44px] mb-3 rounded-2xl flex items-center justify-center px-3 py-1.5 text-center font-bold text-sm sm:text-base transition-all bg-sky-100 text-sky-900 border border-sky-200';
+
+            generateProblem();
+        }
+
+        // Start the app on window load
+        window.onload = function() {
+            createSnowflakes();
+            generateProblem();
+        };
+    </script>
+</body>
+</html>
